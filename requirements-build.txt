@@ -1,0 +1,5 @@
+# 构建单文件 exe 与数据库压缩所需依赖（运行时另需 zstandard 解压数据库）
+pyinstaller>=6.0
+zstandard>=0.25
+# 生成图标 / 浏览器测试可选：Pillow、playwright
+Pillow>=10

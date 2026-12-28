@@ -1,0 +1,24 @@
+# Runtime caches and raw databases
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+data/yousuu_reader.sqlite.zst
+
+# Build outputs and packaging intermediates
+build/
+dist/
+_MEI*/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs, temporary test outputs, and local scratch
+logs/
+preview/
+tests/shots/
+tests/_verify_shots/
+tests/*.out
+tests/*.err

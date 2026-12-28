@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#173a30">
+  <title>优书遗存 · 离线书评档案馆</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#/home" aria-label="优书遗存首页">
+        <span class="brand-seal" aria-hidden="true">遗</span>
+        <span class="brand-text">
+          <strong>优书遗存</strong>
+          <small>YOUSHU ARCHIVE</small>
+        </span>
+      </a>
+
+      <div class="side-label">馆藏浏览</div>
+      <nav class="nav" id="nav">
+        <a href="#/home" data-nav="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>
+          <span>总览</span>
+        </a>
+        <a href="#/books" data-nav="books">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5zM5 20.5A1.5 1.5 0 0 1 6.5 19H19v2H6.5A1.5 1.5 0 0 1 5 20.5zM9 7h6M9 11h6"/></svg>
+          <span>书库</span>
+        </a>
+        <a href="#/comments" data-nav="comments">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4zM8 9.5h8M8 12.5h5"/></svg>
+          <span>书评</span>
+        </a>
+        <a href="#/users" data-nav="users">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.2-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>
+          <span>读者</span>
+        </a>
+      </nav>
+
+      <div class="side-label">索引与工具</div>
+      <nav class="nav">
+        <a href="#/tags" data-nav="tags">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7-1 9 9-7 7-9-9zM8.5 8.5h.01"/></svg>
+          <span>标签</span>
+        </a>
+        <a href="#/authors" data-nav="authors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-4 2.7-6 6-6s6 2 6 6M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM17 8l2 2 3-3.5"/></svg>
+          <span>作者</span>
+        </a>
+        <a href="#/compare" data-nav="compare">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v12H4zM13 5h7v14h-7zM7.5 11h0M7.5 14h0M16.5 9h0M16.5 12h0"/></svg>
+          <span>对比</span>
+        </a>
+        <a href="#/shelf" data-nav="shelf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+          <span>书架</span>
+          <b class="nav-badge is-empty" id="shelf-count">0</b>
+        </a>
+      </nav>
+
+      <div class="side-spacer"></div>
+      <div class="side-card" id="side-stats">
+        <div class="side-card-label">馆藏速览</div>
+        <div class="side-stat"><strong>—</strong><span>部作品</span></div>
+        <div class="side-stat"><strong>—</strong><span>条书评</span></div>
+        <div class="side-card-note">离线档案 · 数据截至 2024.07.19</div>
+      </div>
+      <button class="side-exit" id="btn-exit-app" type="button">退出阅读器</button>
+      <div class="side-foot">LOCAL READING ARCHIVE<br>全部资料保存在本机</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-crumb" id="crumb">馆长办公室</div>
+        <div class="topbar-actions">
+          <div class="search-wrap" id="global-search-wrap">
+            <form class="global-search" id="global-search" role="search" autocomplete="off">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input type="search" id="global-q" name="q" maxlength="80" placeholder="搜书名、作者、标签或读者…" aria-label="全局检索" aria-expanded="false" aria-controls="search-suggest">
+              <kbd title="按 / 快捷键聚焦搜索">/</kbd>
+            </form>
+            <div class="search-suggest" id="search-suggest" role="listbox" hidden></div>
+          </div>
+          <div class="topbar-tools" role="group" aria-label="阅读显示设置">
+            <button class="icon-btn" id="btn-font-size" type="button" title="切换阅读字号（标准 / 舒适 / 大字）" aria-label="切换阅读字号">A</button>
+            <button class="icon-btn" id="btn-theme" type="button" title="切换日间宣纸 / 夜间墨韵主题" aria-label="切换主题">
+              <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+              <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            </button>
+          </div>
+          <button class="btn btn-outline compare-btn" id="compare-jump" type="button" title="打开对比台">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v12H4zM13 5h7v14h-7z"/></svg>
+            <span>对比台</span><b id="compare-count">0</b>
+          </button>
+        </div>
+      </header>
+      <main id="view" class="view" tabindex="-1">
+        <div class="boot-loading">
+          <div class="spinner"></div>
+          <p>正在开启档案馆…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+  <button class="back-top" id="btn-back-top" type="button" aria-label="返回顶部" title="返回顶部">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">优书遗存阅读器需要启用 JavaScript 才能显示馆藏。</div></noscript>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

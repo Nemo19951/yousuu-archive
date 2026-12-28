@@ -1,0 +1,660 @@
+{
+  "app": {
+    "name": "优书遗存",
+    "version": "1.1.0",
+    "build_time": "2026-12-28 12:32:36"
+  },
+  "archive": {
+    "title": "优书网公开数据存档",
+    "source_repo": "https://github.com/HeliumOctahelide/yousuu-database",
+    "source_release": "sqlite / yousuu.zip (2024-08-11)",
+    "snapshot_cutoff": "2024-07-19",
+    "original_file": "yousuu.sqlite",
+    "original_bytes": 693817344,
+    "original_sha256": "6c7bc6671a4600582eeb1db3c428cb0a4fa09443dd4ec56b3945a88c1a290a8f",
+    "packaged_file": "yousuu_reader.sqlite.zst",
+    "packaged_bytes": 384528743,
+    "packaged_sha256": "2a37a02b4e56ecd686e3b195690761e51194cf228fc9721f46399b1b46ffea54",
+    "note": "原始三张表的每一行、每一个字段都原样保留；仅在打包副本中增加了只读查询索引、comments.created_ts 派生列与 book_stats / user_stats / tag_stats / author_stats / book_tags 派生汇总表。为减小分发体积，打包库以 zstd 无损压缩保存，阅读器首次启动时解压到本地缓存并核对大小与 SHA256。",
+    "sqlite_file": "yousuu_reader.sqlite",
+    "sqlite_bytes": 1095680000,
+    "sqlite_sha256": "2a0219ed0c588762136fdc0413902296a5447fc6b2afe111a3de77b131b587c4",
+    "compression": {
+      "format": "zstd",
+      "level": 12,
+      "file": "yousuu_reader.sqlite.zst",
+      "bytes": 384528743,
+      "sha256": "2a37a02b4e56ecd686e3b195690761e51194cf228fc9721f46399b1b46ffea54",
+      "uncompressed_bytes": 1095680000,
+      "uncompressed_sha256": "2a0219ed0c588762136fdc0413902296a5447fc6b2afe111a3de77b131b587c4",
+      "ratio": 0.3509
+    }
+  },
+  "summary": {
+    "total_books": 313659,
+    "rated_books": 35841,
+    "total_comments": 1743375,
+    "total_users": 81511,
+    "total_tags": 2617,
+    "total_authors": 225384,
+    "book_tag_links": 595971,
+    "commented_books": 121394,
+    "commented_users": 81511,
+    "comment_date_min": "2011-01-19T11:55:13.000Z",
+    "comment_date_max": "2024-07-19T05:49:39.549Z",
+    "avg_book_score": 5.04500432465612,
+    "avg_comment_score": 3.128007456800746,
+    "total_comment_praise": 3481827,
+    "total_comment_replies": 1274694,
+    "total_words": 283500726997.0,
+    "zero_scorer_books": 277818
+  },
+  "charts": {
+    "book_score_distribution": [
+      {
+        "label": "暂无评分",
+        "count": 277818
+      },
+      {
+        "label": "5 分以下",
+        "count": 15976
+      },
+      {
+        "label": "5–5.9",
+        "count": 7960
+      },
+      {
+        "label": "6–6.9",
+        "count": 7182
+      },
+      {
+        "label": "7–7.9",
+        "count": 3695
+      },
+      {
+        "label": "8–8.9",
+        "count": 974
+      },
+      {
+        "label": "9 分及以上",
+        "count": 54
+      }
+    ],
+    "comment_score_distribution": [
+      {
+        "score": 0,
+        "count": 11740
+      },
+      {
+        "score": 1,
+        "count": 278191
+      },
+      {
+        "score": 2,
+        "count": 258258
+      },
+      {
+        "score": 3,
+        "count": 460327
+      },
+      {
+        "score": 4,
+        "count": 396693
+      },
+      {
+        "score": 5,
+        "count": 338166
+      }
+    ],
+    "books_by_status": [
+      {
+        "status": 0,
+        "count": 182545
+      },
+      {
+        "status": 1,
+        "count": 125068
+      },
+      {
+        "status": 2,
+        "count": 6046
+      }
+    ],
+    "comments_by_year": [
+      {
+        "year": "2011",
+        "count": 30439
+      },
+      {
+        "year": "2012",
+        "count": 27768
+      },
+      {
+        "year": "2013",
+        "count": 20383
+      },
+      {
+        "year": "2014",
+        "count": 29085
+      },
+      {
+        "year": "2015",
+        "count": 66566
+      },
+      {
+        "year": "2016",
+        "count": 124929
+      },
+      {
+        "year": "2017",
+        "count": 208134
+      },
+      {
+        "year": "2018",
+        "count": 220796
+      },
+      {
+        "year": "2019",
+        "count": 196578
+      },
+      {
+        "year": "2020",
+        "count": 204632
+      },
+      {
+        "year": "2021",
+        "count": 186090
+      },
+      {
+        "year": "2022",
+        "count": 195604
+      },
+      {
+        "year": "2023",
+        "count": 156684
+      },
+      {
+        "year": "2024",
+        "count": 75687
+      }
+    ]
+  },
+  "top": {
+    "tags": [
+      {
+        "tag": "玄幻",
+        "book_count": 31686,
+        "avg_score": 4.387,
+        "total_comments": 109953,
+        "avg_comments": 3.47
+      },
+      {
+        "tag": "东方玄幻",
+        "book_count": 16006,
+        "avg_score": 4.4791,
+        "total_comments": 57464,
+        "avg_comments": 3.59
+      },
+      {
+        "tag": "都市",
+        "book_count": 15884,
+        "avg_score": 4.4283,
+        "total_comments": 175906,
+        "avg_comments": 11.07
+      },
+      {
+        "tag": "轻小说",
+        "book_count": 15339,
+        "avg_score": 4.5196,
+        "total_comments": 86603,
+        "avg_comments": 5.65
+      },
+      {
+        "tag": "异世大陆",
+        "book_count": 14851,
+        "avg_score": 5.0198,
+        "total_comments": 50745,
+        "avg_comments": 3.42
+      },
+      {
+        "tag": "甜文",
+        "book_count": 13567,
+        "avg_score": 6.3841,
+        "total_comments": 36402,
+        "avg_comments": 2.68
+      },
+      {
+        "tag": "原创-言情-近代现代-爱情",
+        "book_count": 13257,
+        "avg_score": 6.3773,
+        "total_comments": 49720,
+        "avg_comments": 3.75
+      },
+      {
+        "tag": "情有独钟",
+        "book_count": 12885,
+        "avg_score": 6.6081,
+        "total_comments": 22865,
+        "avg_comments": 1.77
+      },
+      {
+        "tag": "科幻",
+        "book_count": 10102,
+        "avg_score": 4.7008,
+        "total_comments": 102895,
+        "avg_comments": 10.19
+      },
+      {
+        "tag": "仙侠",
+        "book_count": 9876,
+        "avg_score": 4.6776,
+        "total_comments": 124490,
+        "avg_comments": 12.61
+      },
+      {
+        "tag": "穿越时空",
+        "book_count": 9575,
+        "avg_score": 6.4159,
+        "total_comments": 58258,
+        "avg_comments": 6.08
+      },
+      {
+        "tag": "衍生同人",
+        "book_count": 9018,
+        "avg_score": 4.4689,
+        "total_comments": 45586,
+        "avg_comments": 5.06
+      },
+      {
+        "tag": "爽文",
+        "book_count": 8331,
+        "avg_score": 6.216,
+        "total_comments": 61339,
+        "avg_comments": 7.36
+      },
+      {
+        "tag": "宅文",
+        "book_count": 7706,
+        "avg_score": 5.2886,
+        "total_comments": 51430,
+        "avg_comments": 6.67
+      },
+      {
+        "tag": "都市生活",
+        "book_count": 7681,
+        "avg_score": 4.4606,
+        "total_comments": 97221,
+        "avg_comments": 12.66
+      },
+      {
+        "tag": "历史",
+        "book_count": 6832,
+        "avg_score": 4.7267,
+        "total_comments": 108424,
+        "avg_comments": 15.87
+      },
+      {
+        "tag": "原创-言情-架空历史-爱情",
+        "book_count": 6746,
+        "avg_score": 6.3099,
+        "total_comments": 21800,
+        "avg_comments": 3.23
+      },
+      {
+        "tag": "系统",
+        "book_count": 6663,
+        "avg_score": 6.1657,
+        "total_comments": 30825,
+        "avg_comments": 4.63
+      },
+      {
+        "tag": "原创-纯爱-近代现代-爱情",
+        "book_count": 6614,
+        "avg_score": 6.5812,
+        "total_comments": 15657,
+        "avg_comments": 2.37
+      },
+      {
+        "tag": "奇幻",
+        "book_count": 6560,
+        "avg_score": 5.0061,
+        "total_comments": 55780,
+        "avg_comments": 8.5
+      },
+      {
+        "tag": "游戏",
+        "book_count": 5514,
+        "avg_score": 4.9418,
+        "total_comments": 64378,
+        "avg_comments": 11.68
+      },
+      {
+        "tag": "重生",
+        "book_count": 5253,
+        "avg_score": 6.3117,
+        "total_comments": 20371,
+        "avg_comments": 3.88
+      },
+      {
+        "tag": "原生幻想",
+        "book_count": 4947,
+        "avg_score": 4.5368,
+        "total_comments": 32465,
+        "avg_comments": 6.56
+      },
+      {
+        "tag": "强强",
+        "book_count": 4932,
+        "avg_score": 6.6353,
+        "total_comments": 12871,
+        "avg_comments": 2.61
+      }
+    ],
+    "books": [
+      {
+        "bookId": 2268,
+        "title": "青云记",
+        "author": "林南1",
+        "score": 7.5,
+        "scorerCount": 85,
+        "comment_count": 17980,
+        "avg_comment_score": 4.998998887652948,
+        "positive_rate": 0.9997775305895439
+      },
+      {
+        "bookId": 141152,
+        "title": "诡秘之主",
+        "author": "爱潜水的乌贼",
+        "score": 8.8,
+        "scorerCount": 8156,
+        "comment_count": 4956,
+        "avg_comment_score": 4.335351089588378,
+        "positive_rate": 0.8325262308313156
+      },
+      {
+        "bookId": 165,
+        "title": "宰执天下",
+        "author": "cuslaa",
+        "score": 8.0,
+        "scorerCount": 5584,
+        "comment_count": 2905,
+        "avg_comment_score": 4.014802065404475,
+        "positive_rate": 0.7469879518072289
+      },
+      {
+        "bookId": 2225,
+        "title": "赘婿",
+        "author": "愤怒的香蕉",
+        "score": 6.7,
+        "scorerCount": 5182,
+        "comment_count": 2820,
+        "avg_comment_score": 3.6478723404255318,
+        "positive_rate": 0.6333333333333333
+      },
+      {
+        "bookId": 46970,
+        "title": "重生之出人头地",
+        "author": "闹闹不爱闹",
+        "score": 8.6,
+        "scorerCount": 4486,
+        "comment_count": 2685,
+        "avg_comment_score": 4.360148975791434,
+        "positive_rate": 0.8458100558659218
+      },
+      {
+        "bookId": 43326,
+        "title": "放开那个女巫",
+        "author": "二目",
+        "score": 7.2,
+        "scorerCount": 4246,
+        "comment_count": 2458,
+        "avg_comment_score": 3.6379170056956878,
+        "positive_rate": 0.6041497152156224
+      },
+      {
+        "bookId": 21235,
+        "title": "一世之尊",
+        "author": "爱潜水的乌贼",
+        "score": 8.0,
+        "scorerCount": 4520,
+        "comment_count": 2262,
+        "avg_comment_score": 3.916445623342175,
+        "positive_rate": 0.7144120247568524
+      },
+      {
+        "bookId": 125539,
+        "title": "超神机械师",
+        "author": "齐佩甲",
+        "score": 7.1,
+        "scorerCount": 3677,
+        "comment_count": 2209,
+        "avg_comment_score": 3.5418741511996377,
+        "positive_rate": 0.5731100045269353
+      },
+      {
+        "bookId": 121383,
+        "title": "极道天魔",
+        "author": "滚开",
+        "score": 6.9,
+        "scorerCount": 3649,
+        "comment_count": 2202,
+        "avg_comment_score": 3.4850136239782015,
+        "positive_rate": 0.5481380563124433
+      },
+      {
+        "bookId": 13899,
+        "title": "奥术神座",
+        "author": "爱潜水的乌贼",
+        "score": 8.4,
+        "scorerCount": 4776,
+        "comment_count": 2182,
+        "avg_comment_score": 4.196608615948671,
+        "positive_rate": 0.8024747937671861
+      },
+      {
+        "bookId": 7639,
+        "title": "大道争锋",
+        "author": "误道者",
+        "score": 7.0,
+        "scorerCount": 3815,
+        "comment_count": 2163,
+        "avg_comment_score": 3.593619972260749,
+        "positive_rate": 0.5834489135460009
+      },
+      {
+        "bookId": 32903,
+        "title": "幻想世界大穿越",
+        "author": "辰一十一",
+        "score": 6.7,
+        "scorerCount": 3654,
+        "comment_count": 2137,
+        "avg_comment_score": 3.5128685072531587,
+        "positive_rate": 0.557323350491343
+      }
+    ],
+    "readers": [
+      {
+        "id": 1241512,
+        "userName": "万能学姐",
+        "comment_count": 6044,
+        "avg_comment_score": 2.0476505625413632,
+        "positive_rate": 0.00413633355393779,
+        "praise_received": 792
+      },
+      {
+        "id": 788913,
+        "userName": "云雾疯狂",
+        "comment_count": 5090,
+        "avg_comment_score": 3.1722986247544203,
+        "positive_rate": 0.26974459724950883,
+        "praise_received": 2356
+      },
+      {
+        "id": 1032588,
+        "userName": "尖尖碰碰拳",
+        "comment_count": 4210,
+        "avg_comment_score": 1.6665083135391925,
+        "positive_rate": 0.027315914489311165,
+        "praise_received": 4157
+      },
+      {
+        "id": 769049,
+        "userName": "面壁",
+        "comment_count": 4034,
+        "avg_comment_score": 1.8083787803668816,
+        "positive_rate": 0.01611303916707982,
+        "praise_received": 1904
+      },
+      {
+        "id": 940376,
+        "userName": "不可名状者",
+        "comment_count": 3976,
+        "avg_comment_score": 3.176810865191147,
+        "positive_rate": 0.2193158953722334,
+        "praise_received": 2160
+      },
+      {
+        "id": 968177,
+        "userName": "空0龙0空",
+        "comment_count": 3165,
+        "avg_comment_score": 2.066666666666667,
+        "positive_rate": 0.03823064770932069,
+        "praise_received": 1770
+      },
+      {
+        "id": 1456822,
+        "userName": "小朱秀才真帅",
+        "comment_count": 3133,
+        "avg_comment_score": 2.237791254388765,
+        "positive_rate": 0.15256942227896586,
+        "praise_received": 4220
+      },
+      {
+        "id": 1226273,
+        "userName": "laifuguai",
+        "comment_count": 3106,
+        "avg_comment_score": 2.6957501609787506,
+        "positive_rate": 0.18351577591757887,
+        "praise_received": 2611
+      },
+      {
+        "id": 1378169,
+        "userName": "新新521",
+        "comment_count": 3001,
+        "avg_comment_score": 2.607130956347884,
+        "positive_rate": 0.32622459180273244,
+        "praise_received": 2577
+      },
+      {
+        "id": 587689,
+        "userName": "桃芝杳杳",
+        "comment_count": 2922,
+        "avg_comment_score": 2.056810403832991,
+        "positive_rate": 0.1026694045174538,
+        "praise_received": 4747
+      },
+      {
+        "id": 715381,
+        "userName": "84681065",
+        "comment_count": 2862,
+        "avg_comment_score": 3.023410202655486,
+        "positive_rate": 0.31761006289308175,
+        "praise_received": 6213
+      },
+      {
+        "id": 1406202,
+        "userName": "里见莲太郎",
+        "comment_count": 2696,
+        "avg_comment_score": 1.0997774480712166,
+        "positive_rate": 0.004451038575667656,
+        "praise_received": 1762
+      }
+    ],
+    "authors": [
+      {
+        "author": "林南1",
+        "book_count": 1,
+        "avg_score": 7.5,
+        "total_scorers": 85,
+        "total_comments": 17980
+      },
+      {
+        "author": "爱潜水的乌贼",
+        "book_count": 9,
+        "avg_score": 7.056,
+        "total_scorers": 27443,
+        "total_comments": 13984
+      },
+      {
+        "author": "滚开",
+        "book_count": 13,
+        "avg_score": 5.815,
+        "total_scorers": 16743,
+        "total_comments": 8904
+      },
+      {
+        "author": "文抄公",
+        "book_count": 14,
+        "avg_score": 6.292,
+        "total_scorers": 12781,
+        "total_comments": 6808
+      },
+      {
+        "author": "猫腻",
+        "book_count": 6,
+        "avg_score": 4.883,
+        "total_scorers": 16402,
+        "total_comments": 5862
+      },
+      {
+        "author": "王梓钧",
+        "book_count": 9,
+        "avg_score": 6.156,
+        "total_scorers": 10319,
+        "total_comments": 5714
+      },
+      {
+        "author": "荆柯守",
+        "book_count": 14,
+        "avg_score": 7.036,
+        "total_scorers": 11361,
+        "total_comments": 5220
+      },
+      {
+        "author": "姬叉",
+        "book_count": 7,
+        "avg_score": 6.343,
+        "total_scorers": 10006,
+        "total_comments": 5187
+      },
+      {
+        "author": "愤怒的香蕉",
+        "book_count": 4,
+        "avg_score": 7.4,
+        "total_scorers": 9693,
+        "total_comments": 5011
+      },
+      {
+        "author": "烟雨江南",
+        "book_count": 12,
+        "avg_score": 6.37,
+        "total_scorers": 11268,
+        "total_comments": 4982
+      },
+      {
+        "author": "熊狼狗",
+        "book_count": 7,
+        "avg_score": 6.571,
+        "total_scorers": 8812,
+        "total_comments": 4581
+      },
+      {
+        "author": "睡觉会变白",
+        "book_count": 6,
+        "avg_score": 6.433,
+        "total_scorers": 8547,
+        "total_comments": 4506
+      }
+    ]
+  }
+}
